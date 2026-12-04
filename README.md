@@ -1,9 +1,30 @@
 # cypress-triage-agent
 
+[![CI](https://github.com/AbduShukurBughra/cypress-triage-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AbduShukurBughra/cypress-triage-agent/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Cypress](https://img.shields.io/badge/Cypress-69D3A7?logo=cypress&logoColor=black)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 A small QA assistant that triages failing Cypress tests. Claude reads the test
 results and spec files, re-runs a spec when needed, explains the most likely
 cause of each failure and suggests a fix. You approve every file change before
 it is made.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Failing Cypress run] --> B[Agent reads results.json]
+    B --> C[Reads the spec files]
+    C --> D{Real or flaky?}
+    D -->|unclear| E[Re-runs the spec]
+    E --> D
+    D -->|real| F[Explains root cause]
+    F --> G[Proposes a fix as a diff]
+    G --> H{You approve? y/N}
+    H -->|yes| I[Writes the file and re-runs]
+    H -->|no| J[Describes the fix instead]
+```
 
 The project also includes a small local login page for the Cypress login tests
 to run against.
@@ -64,6 +85,7 @@ Safety rules:
 ```bash
 npx cypress run --spec cypress/e2e/login.cy.ts   # one spec
 npx cypress run                                  # every spec under cypress/e2e/
+npm test                                         # same as above
 ```
 
 `cypress.config.ts` starts the local login page (`cypress/support/login-app.ts`)
@@ -111,3 +133,13 @@ this local page.
 ```bash
 npm run typecheck   # TypeScript type check (src/)
 ```
+
+## CI
+
+Every push and pull request runs the type check and the Cypress specs in
+GitHub Actions (`.github/workflows/ci.yml`). The agent itself is not run in CI,
+because it needs an API key and asks for approval in a terminal.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

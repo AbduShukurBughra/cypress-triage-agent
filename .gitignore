@@ -9,3 +9,6 @@ node_modules/
 # Cypress output
 cypress/videos/
 cypress/screenshots/
+
+# Local Claude Code settings
+.claude/settings.local.json
